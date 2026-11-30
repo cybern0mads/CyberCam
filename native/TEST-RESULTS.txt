@@ -1,0 +1,26 @@
+CyberCam 0.7.3 release candidate — host verification
+Environment: x86_64 Linux, portable test configuration (no libcamera headers or ARM64 cross toolchain).
+Internal ctest changing into directory: /tmp/cc073build
+Test project /tmp/cc073build
+    Start 1: core_tests
+1/6 Test #1: core_tests .......................   Passed    0.00 sec
+    Start 2: video_tests
+2/6 Test #2: video_tests ......................   Passed    0.00 sec
+    Start 3: settings_tests
+3/6 Test #3: settings_tests ...................   Passed    0.01 sec
+    Start 4: ui_filter_tests
+4/6 Test #4: ui_filter_tests ..................   Passed    0.00 sec
+    Start 5: creative_tests
+5/6 Test #5: creative_tests ...................   Passed    0.18 sec
+    Start 6: recovery_tests
+6/6 Test #6: recovery_tests ...................   Passed    0.00 sec
+
+100% tests passed, 0 tests failed out of 6
+
+Total Test time (real) =   0.20 sec
+16 recovery checks passed
+PASS: shell syntax for launcher and package script.
+PASS: packaging refuses non-ARM64 host.
+PASS: dpkg --compare-versions 0.7.3 gt 0.5.3.
+PASS: original filter, recorder, JPEG, creative and UI headers unchanged from 0.7.2 (main recovery integration changed).
+PENDING: actual ARM64 build of main, camera memory recovery on device, package generation/dependency resolution, installed APPLaunch launch/exit, real 8 MP still capture and submission. No GitHub/AppStore changes made. No Debian binary generated in this host environment.

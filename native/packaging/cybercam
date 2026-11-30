@@ -1,0 +1,6 @@
+#!/bin/sh
+set -eu
+# APPLaunch owns process and display handoff. Never stop the parent launcher.
+# Keep the old desktop entry's optional 'ui' argument compatible.
+if [ "${1:-}" = ui ]; then shift; fi
+exec /usr/lib/cybercam/bin/cybercam-native "$@"
