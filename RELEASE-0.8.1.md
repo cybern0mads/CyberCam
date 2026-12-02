@@ -1,6 +1,6 @@
 # CyberCam v0.8.1 — Native C++ for Cardputer Zero
 
-CyberCam's first planned public native C++ release replaces the legacy Python camera pipeline with a compact ARM64 application designed for the M5Stack Cardputer Zero and IMX219 camera. It runs offline without a Python runtime for normal camera use.
+CyberCam's first public native C++ release replaces the legacy Python camera pipeline with a compact ARM64 application designed for the M5Stack Cardputer Zero and IMX219 camera. It runs offline without a Python runtime for normal camera use.
 
 ## Highlights
 - Full-resolution 3280 × 2464 JPEG photography, with optional matching original and filtered images.
@@ -17,7 +17,7 @@ CyberCam's first planned public native C++ release replaces the legacy Python ca
 - Three five-minute GBOY recordings across the two QA runs: 14,980 recorded frames, zero reported queue drops, missing audio samples or ALSA xruns.
 - Production package upgraded successfully from 0.7.3 to 0.8.1; SHA-256 verified after transfer.
 
-These results describe the tested device and configuration, not a guarantee against intermittent faults. Manual APPLaunch and perceptual audio/video acceptance must be confirmed before public release. Video performance varies with resolution, filter and scene; the tested regular recording cases were approximately 16.6 fps. The 1640 × 1232 video preset remains experimental. Native audio is for regular video; GIF and timelapse are silent. The native edition has no Wi-Fi Gallery, Boomerang or Stop Motion modes. High-resolution capture depends on available camera memory. The package requires compatible ARM64 Debian libraries including libcamera 0.8 and FFmpeg 7.1 ABI libraries (see DEB dependencies).
+These results describe the tested device and configuration, not a guarantee against intermittent faults. The maintainer confirmed manual APPLaunch and media acceptance after installation. Video performance varies with resolution, filter and scene; the tested regular recording cases were approximately 16.6 fps. The 1640 × 1232 video preset remains experimental. Native audio is for regular video; GIF and timelapse are silent. The native edition has no Wi-Fi Gallery, Boomerang or Stop Motion modes. High-resolution capture depends on available camera memory. The package requires compatible ARM64 Debian libraries including libcamera 0.8 and FFmpeg 7.1 ABI libraries (see DEB dependencies).
 
 ## Installation
 Download the ARM64 DEB and its SHA-256 file from the release, then on Cardputer Zero:
