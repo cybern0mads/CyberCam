@@ -1,0 +1,9 @@
+[Desktop Entry]
+Type=Application
+Name=CyberCam
+Comment=Native camera, retro filters, video, GIF and timelapse by Cybern0mads
+Exec=/usr/bin/cybercam
+Icon=share/images/cybercam.png
+Terminal=false
+Categories=Utility;
+StartupNotify=false

@@ -1,0 +1,52 @@
+CyberCam 0.7.9 — local validation
+
+PASS: x86_64 portable C++ Release build, 10/10 CTest suites.
+PASS: UI selection and legacy setting migration, GBOY binary output and strength,
+      exact audio endpoint rounding and bounded live drain policy.
+PASS: Source comparison with 0.7.8 — filter algorithms, GBOY video path,
+      camera recovery, low-memory YAML, Gallery and four-frame queue unchanged.
+PASS: Python syntax and shell syntax checks; both physical QA scripts enumerate
+      26 active filters, including GBOY and PIXELDREAM.
+PASS: Additional portable synthetic creative/media regression (see output below).
+PASS: Active-filter benchmark enumerated 26 looks.
+BLOCKED: creative_tests hardware mode could not open h264_v4l2m2m on this host;
+         this must be tested on Cardputer Zero.
+
+NOT RUN: native ALSA/libavcodec build and the updated native AAC regression
+          (development libraries unavailable in this environment).
+NOT RUN: physical ARM64 camera, real microphone, 5-minute GBOY endurance,
+          AppLaunch production installation, or actual listening/lip-sync.
+The proposed audio reliability changes need on-device validation; no claim
+of zero drops on hardware yet. Strict missing-sample/drop/xrun counters remain.
+The compiler emitted an array-bounds warning in the pre-existing creative test;
+all portable tests passed. The 0.7.8 reports are archived separately.
+
+Internal ctest changing into directory: /tmp/cc079/hostbuild
+Test project /tmp/cc079/hostbuild
+      Start  1: core_tests
+ 1/10 Test  #1: core_tests .......................   Passed    0.00 sec
+      Start  2: video_tests
+ 2/10 Test  #2: video_tests ......................   Passed    0.00 sec
+      Start  3: settings_tests
+ 3/10 Test  #3: settings_tests ...................   Passed    0.00 sec
+      Start  4: ui_filter_tests
+ 4/10 Test  #4: ui_filter_tests ..................   Passed    0.00 sec
+      Start  5: creative_tests
+ 5/10 Test  #5: creative_tests ...................   Passed    1.60 sec
+      Start  6: recovery_tests
+ 6/10 Test  #6: recovery_tests ...................   Passed    0.00 sec
+      Start  7: feature_tests
+ 7/10 Test  #7: feature_tests ....................   Passed    0.97 sec
+      Start  8: audio_dsp_tests
+ 8/10 Test  #8: audio_dsp_tests ..................   Passed    0.00 sec
+      Start  9: perf_equivalence_tests
+ 9/10 Test  #9: perf_equivalence_tests ...........   Passed    1.56 sec
+      Start 10: video_filter_tests
+10/10 Test #10: video_filter_tests ...............   Passed    3.26 sec
+
+100% tests passed, 0 tests failed out of 10
+
+Total Test time (real) =   7.41 sec
+
+Portable creative test output:
+649 GIF, gallery and filter equivalence checks passed

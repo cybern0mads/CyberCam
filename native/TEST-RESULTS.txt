@@ -1,0 +1,40 @@
+CyberCam v0.8.1 — local validation
+Base: original v0.8.0 source ZIP. Previous v0.8.0 ARM64 result: 12/12 C++ suites; 2/4 targeted recordings, both five-minute GBOY endurance tests passed (10002 frames, zero queue drops, missing audio, xruns). Short GBOY and 1080p NORMAL failed. This is historical evidence, not v0.8.1 hardware evidence.
+
+Local Release host-only build: PASS.
+11/11 CTest suites passed (see exact output below).
+New recording configuration parser: default/legacy, queue, priority, invalid settings and independent period tests passed in audio_dsp_tests.
+QA routing simulation: 8 recording-only and 6 short-only cases passed (mocked capture, NOT hardware tests).
+Python syntax and shell syntax: PASS.
+Protected filter, photo, creative, gallery, recovery, settings, async packet writer, PCM queue and low-memory YAML files: byte-for-byte unchanged from 0.8.0. main.cpp unchanged apart from version marker.
+
+Limitations: ALSA/FFmpeg/libcamera native development headers and device hardware are unavailable here. New ALSA negotiation, native ARM64 build, capture priority permissions, actual recording performance, physical audio/video sync, and full 48-case release acceptance remain pending. Default is 600 ms requested buffer, 30 ms requested period, four raw frames, inherited priority. 120 ms, six raw frames and nice -5 are independent experiments. Negative nice may be denied; no privilege elevation or OS changes. QA rejects inadequate negotiated buffer, fallback and failed priority experiment rather than concealing them. No release installation or publication performed.
+
+Internal ctest changing into directory: /tmp/cc081-build
+Test project /tmp/cc081-build
+      Start  1: core_tests
+ 1/11 Test  #1: core_tests .......................   Passed    0.00 sec
+      Start  2: video_tests
+ 2/11 Test  #2: video_tests ......................   Passed    0.00 sec
+      Start  3: settings_tests
+ 3/11 Test  #3: settings_tests ...................   Passed    0.00 sec
+      Start  4: ui_filter_tests
+ 4/11 Test  #4: ui_filter_tests ..................   Passed    0.00 sec
+      Start  5: creative_tests
+ 5/11 Test  #5: creative_tests ...................   Passed    1.53 sec
+      Start  6: recovery_tests
+ 6/11 Test  #6: recovery_tests ...................   Passed    0.00 sec
+      Start  7: feature_tests
+ 7/11 Test  #7: feature_tests ....................   Passed    0.95 sec
+      Start  8: audio_dsp_tests
+ 8/11 Test  #8: audio_dsp_tests ..................   Passed    0.01 sec
+      Start  9: perf_equivalence_tests
+ 9/11 Test  #9: perf_equivalence_tests ...........   Passed    1.65 sec
+      Start 10: video_filter_tests
+10/11 Test #10: video_filter_tests ...............   Passed    3.54 sec
+      Start 11: async_writer_tests
+11/11 Test #11: async_writer_tests ...............   Passed    0.04 sec
+
+100% tests passed, 0 tests failed out of 11
+
+Total Test time (real) =   7.72 sec

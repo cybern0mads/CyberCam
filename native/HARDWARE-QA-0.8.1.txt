@@ -1,0 +1,200 @@
+Recording profile: CCN_AUDIO_BUFFER_MS=600 CCN_VIDEO_QUEUE=4 CCN_MIC_NICE=0
+QA results: /home/pi0/Pictures/CyberCam081-release-QA-20261201-191249-947818
+
+=== 01_ctest ===
+PASS 12/12 suites
+
+=== 02_creative_hardware ===
+PASS 673 GIF, gallery and filter equivalence checks passed
+
+=== photo_640x480_NORMAL ===
+PASS 640x480 NORMAL JPEG decoded
+
+=== photo_1640x1232_NORMAL ===
+PASS 1640x1232 NORMAL JPEG decoded
+
+=== photo_2304x1728_NORMAL ===
+PASS 2304x1728 NORMAL JPEG decoded
+
+=== photo_3280x2464_NORMAL ===
+PASS 3280x2464 NORMAL JPEG decoded
+
+=== photo_3280x2464_GBOY ===
+PASS 3280x2464 GBOY JPEG decoded
+
+=== photo_3280x2464_CINEMA ===
+PASS 3280x2464 CINEMA JPEG decoded
+
+=== ui_pair_2mp ===
+PASS 1640x1232 dual capture, pair toggle twice, camera restart, NORMAL setting persisted
+
+=== ui_pair_8mp ===
+PASS 3280x2464 dual capture, pair toggle twice, camera restart, NORMAL setting persisted
+
+=== ui_gif_capture_cancel ===
+PASS 20 physical camera frames, 320x240 GIF, decode and spool cleanup, cancel
+
+=== ui_mic_off ===
+PASS 84 frames, 5.043s, 16.658 fps, queue drops=0
+
+=== lapse_1280x960 ===
+PASS 40 frames, 2.000s, 20.000 fps, queue drops=0
+
+=== lapse_1640x1232 ===
+PASS 40 frames, 2.000s, 20.000 fps, queue drops=0
+
+=== lapse_1920x1080 ===
+PASS 40 frames, 2.000s, 20.000 fps, queue drops=0
+
+=== video_size_640x480 ===
+PASS 167 frames, 10.026s, 16.657 fps, queue drops=0, A/V duration delta=0.0ms, missing_samples=0, dropped_samples=0, xruns=0
+
+=== video_size_960x720 ===
+PASS 167 frames, 10.024s, 16.660 fps, queue drops=0, A/V duration delta=0.0ms, missing_samples=0, dropped_samples=0, xruns=0
+
+=== video_size_1280x720 ===
+PASS 167 frames, 10.028s, 16.653 fps, queue drops=0, A/V duration delta=0.1ms, missing_samples=0, dropped_samples=0, xruns=0
+
+=== video_size_1280x960 ===
+PASS 167 frames, 10.027s, 16.654 fps, queue drops=0, A/V duration delta=0.3ms, missing_samples=0, dropped_samples=0, xruns=0
+
+=== video_size_1440x1080 ===
+PASS 167 frames, 10.025s, 16.659 fps, queue drops=0, A/V duration delta=0.7ms, missing_samples=0, dropped_samples=0, xruns=0
+
+=== video_size_1920x1080 ===
+PASS 167 frames, 10.022s, 16.663 fps, queue drops=0, A/V duration delta=0.0ms, missing_samples=0, dropped_samples=0, xruns=0
+
+=== video_look_NORMAL ===
+PASS 167 frames, 10.033s, 16.645 fps, queue drops=0, A/V duration delta=0.2ms, missing_samples=0, dropped_samples=0, xruns=0
+
+=== video_look_MONO ===
+PASS 167 frames, 10.030s, 16.649 fps, queue drops=0, A/V duration delta=0.4ms, missing_samples=0, dropped_samples=0, xruns=0
+
+=== video_look_GBOY ===
+PASS 167 frames, 10.026s, 16.656 fps, queue drops=0, A/V duration delta=0.3ms, missing_samples=0, dropped_samples=0, xruns=0
+
+=== video_look_GREEN ===
+PASS 167 frames, 10.027s, 16.655 fps, queue drops=0, A/V duration delta=0.0ms, missing_samples=0, dropped_samples=0, xruns=0
+
+=== video_look_HICON ===
+PASS 167 frames, 10.029s, 16.653 fps, queue drops=0, A/V duration delta=0.5ms, missing_samples=0, dropped_samples=0, xruns=0
+
+=== video_look_GAMEBOY_plus ===
+PASS 167 frames, 10.024s, 16.660 fps, queue drops=0, A/V duration delta=0.1ms, missing_samples=0, dropped_samples=0, xruns=0
+
+=== video_look_VHS1998 ===
+PASS 167 frames, 10.029s, 16.652 fps, queue drops=0, A/V duration delta=0.3ms, missing_samples=0, dropped_samples=0, xruns=0
+
+=== video_look_CYBERVISION ===
+PASS 167 frames, 10.021s, 16.665 fps, queue drops=0, A/V duration delta=0.1ms, missing_samples=0, dropped_samples=0, xruns=0
+
+=== video_look_FILM1999 ===
+PASS 167 frames, 10.028s, 16.654 fps, queue drops=0, A/V duration delta=0.6ms, missing_samples=0, dropped_samples=0, xruns=0
+
+=== video_look_VIRTUALRED ===
+PASS 167 frames, 10.028s, 16.653 fps, queue drops=0, A/V duration delta=0.3ms, missing_samples=0, dropped_samples=0, xruns=0
+
+=== video_look_C64RETRO ===
+PASS 167 frames, 10.028s, 16.654 fps, queue drops=0, A/V duration delta=0.6ms, missing_samples=0, dropped_samples=0, xruns=0
+
+=== video_look_NEONEDGE ===
+PASS 167 frames, 10.031s, 16.648 fps, queue drops=0, A/V duration delta=0.0ms, missing_samples=0, dropped_samples=0, xruns=0
+
+=== video_look_PIXELDREAM ===
+PASS 167 frames, 10.035s, 16.642 fps, queue drops=0, A/V duration delta=0.1ms, missing_samples=0, dropped_samples=0, xruns=0
+
+=== video_look_CYBERGLITCH ===
+PASS 167 frames, 10.028s, 16.654 fps, queue drops=0, A/V duration delta=0.6ms, missing_samples=0, dropped_samples=0, xruns=0
+
+=== video_look_PORTRA400 ===
+PASS 167 frames, 10.027s, 16.654 fps, queue drops=0, A/V duration delta=0.4ms, missing_samples=0, dropped_samples=0, xruns=0
+
+=== video_look_INFRARED ===
+PASS 167 frames, 10.021s, 16.665 fps, queue drops=0, A/V duration delta=0.2ms, missing_samples=0, dropped_samples=0, xruns=0
+
+=== video_look_NOIR ===
+PASS 167 frames, 10.029s, 16.651 fps, queue drops=0, A/V duration delta=0.2ms, missing_samples=0, dropped_samples=0, xruns=0
+
+=== video_look_CYANOTYPE ===
+PASS 167 frames, 10.025s, 16.658 fps, queue drops=0, A/V duration delta=0.2ms, missing_samples=0, dropped_samples=0, xruns=0
+
+=== video_look_DISPOSABLE90 ===
+PASS 167 frames, 10.030s, 16.650 fps, queue drops=0, A/V duration delta=0.3ms, missing_samples=0, dropped_samples=0, xruns=0
+
+=== video_look_THERMAL ===
+PASS 167 frames, 10.027s, 16.656 fps, queue drops=0, A/V duration delta=0.5ms, missing_samples=0, dropped_samples=0, xruns=0
+
+=== video_look_MARS ===
+PASS 167 frames, 10.026s, 16.656 fps, queue drops=0, A/V duration delta=0.4ms, missing_samples=0, dropped_samples=0, xruns=0
+
+=== video_look_MAC1984 ===
+PASS 167 frames, 10.026s, 16.657 fps, queue drops=0, A/V duration delta=0.1ms, missing_samples=0, dropped_samples=0, xruns=0
+
+=== video_look_AMBER_CRT ===
+PASS 167 frames, 10.029s, 16.652 fps, queue drops=0, A/V duration delta=0.2ms, missing_samples=0, dropped_samples=0, xruns=0
+
+=== video_look_COMIC ===
+PASS 167 frames, 10.020s, 16.666 fps, queue drops=0, A/V duration delta=0.3ms, missing_samples=0, dropped_samples=0, xruns=0
+
+=== video_look_CINEMA ===
+PASS 167 frames, 10.022s, 16.664 fps, queue drops=0, A/V duration delta=0.6ms, missing_samples=0, dropped_samples=0, xruns=0
+
+=== video_look_PS1_RETRO ===
+PASS 167 frames, 10.030s, 16.649 fps, queue drops=0, A/V duration delta=0.5ms, missing_samples=0, dropped_samples=0, xruns=0
+
+=== video_endurance_GBOY ===
+PASS 4992 frames, 300.029s, 16.638 fps, queue drops=0, A/V duration delta=0.5ms, missing_samples=0, dropped_samples=0, xruns=0
+
+=== FINAL QA ===
+PASS 01_ctest: 12/12 suites
+PASS 02_creative_hardware: 673 GIF, gallery and filter equivalence checks passed
+PASS photo_640x480_NORMAL: 640x480 NORMAL JPEG decoded
+PASS photo_1640x1232_NORMAL: 1640x1232 NORMAL JPEG decoded
+PASS photo_2304x1728_NORMAL: 2304x1728 NORMAL JPEG decoded
+PASS photo_3280x2464_NORMAL: 3280x2464 NORMAL JPEG decoded
+PASS photo_3280x2464_GBOY: 3280x2464 GBOY JPEG decoded
+PASS photo_3280x2464_CINEMA: 3280x2464 CINEMA JPEG decoded
+PASS ui_pair_2mp: 1640x1232 dual capture, pair toggle twice, camera restart, NORMAL setting persisted
+PASS ui_pair_8mp: 3280x2464 dual capture, pair toggle twice, camera restart, NORMAL setting persisted
+PASS ui_gif_capture_cancel: 20 physical camera frames, 320x240 GIF, decode and spool cleanup, cancel
+PASS ui_mic_off: 84 frames, 5.043s, 16.658 fps, queue drops=0
+PASS lapse_1280x960: 40 frames, 2.000s, 20.000 fps, queue drops=0
+PASS lapse_1640x1232: 40 frames, 2.000s, 20.000 fps, queue drops=0
+PASS lapse_1920x1080: 40 frames, 2.000s, 20.000 fps, queue drops=0
+PASS video_size_640x480: 167 frames, 10.026s, 16.657 fps, queue drops=0, A/V duration delta=0.0ms, missing_samples=0, dropped_samples=0, xruns=0
+PASS video_size_960x720: 167 frames, 10.024s, 16.660 fps, queue drops=0, A/V duration delta=0.0ms, missing_samples=0, dropped_samples=0, xruns=0
+PASS video_size_1280x720: 167 frames, 10.028s, 16.653 fps, queue drops=0, A/V duration delta=0.1ms, missing_samples=0, dropped_samples=0, xruns=0
+PASS video_size_1280x960: 167 frames, 10.027s, 16.654 fps, queue drops=0, A/V duration delta=0.3ms, missing_samples=0, dropped_samples=0, xruns=0
+PASS video_size_1440x1080: 167 frames, 10.025s, 16.659 fps, queue drops=0, A/V duration delta=0.7ms, missing_samples=0, dropped_samples=0, xruns=0
+PASS video_size_1920x1080: 167 frames, 10.022s, 16.663 fps, queue drops=0, A/V duration delta=0.0ms, missing_samples=0, dropped_samples=0, xruns=0
+PASS video_look_NORMAL: 167 frames, 10.033s, 16.645 fps, queue drops=0, A/V duration delta=0.2ms, missing_samples=0, dropped_samples=0, xruns=0
+PASS video_look_MONO: 167 frames, 10.030s, 16.649 fps, queue drops=0, A/V duration delta=0.4ms, missing_samples=0, dropped_samples=0, xruns=0
+PASS video_look_GBOY: 167 frames, 10.026s, 16.656 fps, queue drops=0, A/V duration delta=0.3ms, missing_samples=0, dropped_samples=0, xruns=0
+PASS video_look_GREEN: 167 frames, 10.027s, 16.655 fps, queue drops=0, A/V duration delta=0.0ms, missing_samples=0, dropped_samples=0, xruns=0
+PASS video_look_HICON: 167 frames, 10.029s, 16.653 fps, queue drops=0, A/V duration delta=0.5ms, missing_samples=0, dropped_samples=0, xruns=0
+PASS video_look_GAMEBOY_plus: 167 frames, 10.024s, 16.660 fps, queue drops=0, A/V duration delta=0.1ms, missing_samples=0, dropped_samples=0, xruns=0
+PASS video_look_VHS1998: 167 frames, 10.029s, 16.652 fps, queue drops=0, A/V duration delta=0.3ms, missing_samples=0, dropped_samples=0, xruns=0
+PASS video_look_CYBERVISION: 167 frames, 10.021s, 16.665 fps, queue drops=0, A/V duration delta=0.1ms, missing_samples=0, dropped_samples=0, xruns=0
+PASS video_look_FILM1999: 167 frames, 10.028s, 16.654 fps, queue drops=0, A/V duration delta=0.6ms, missing_samples=0, dropped_samples=0, xruns=0
+PASS video_look_VIRTUALRED: 167 frames, 10.028s, 16.653 fps, queue drops=0, A/V duration delta=0.3ms, missing_samples=0, dropped_samples=0, xruns=0
+PASS video_look_C64RETRO: 167 frames, 10.028s, 16.654 fps, queue drops=0, A/V duration delta=0.6ms, missing_samples=0, dropped_samples=0, xruns=0
+PASS video_look_NEONEDGE: 167 frames, 10.031s, 16.648 fps, queue drops=0, A/V duration delta=0.0ms, missing_samples=0, dropped_samples=0, xruns=0
+PASS video_look_PIXELDREAM: 167 frames, 10.035s, 16.642 fps, queue drops=0, A/V duration delta=0.1ms, missing_samples=0, dropped_samples=0, xruns=0
+PASS video_look_CYBERGLITCH: 167 frames, 10.028s, 16.654 fps, queue drops=0, A/V duration delta=0.6ms, missing_samples=0, dropped_samples=0, xruns=0
+PASS video_look_PORTRA400: 167 frames, 10.027s, 16.654 fps, queue drops=0, A/V duration delta=0.4ms, missing_samples=0, dropped_samples=0, xruns=0
+PASS video_look_INFRARED: 167 frames, 10.021s, 16.665 fps, queue drops=0, A/V duration delta=0.2ms, missing_samples=0, dropped_samples=0, xruns=0
+PASS video_look_NOIR: 167 frames, 10.029s, 16.651 fps, queue drops=0, A/V duration delta=0.2ms, missing_samples=0, dropped_samples=0, xruns=0
+PASS video_look_CYANOTYPE: 167 frames, 10.025s, 16.658 fps, queue drops=0, A/V duration delta=0.2ms, missing_samples=0, dropped_samples=0, xruns=0
+PASS video_look_DISPOSABLE90: 167 frames, 10.030s, 16.650 fps, queue drops=0, A/V duration delta=0.3ms, missing_samples=0, dropped_samples=0, xruns=0
+PASS video_look_THERMAL: 167 frames, 10.027s, 16.656 fps, queue drops=0, A/V duration delta=0.5ms, missing_samples=0, dropped_samples=0, xruns=0
+PASS video_look_MARS: 167 frames, 10.026s, 16.656 fps, queue drops=0, A/V duration delta=0.4ms, missing_samples=0, dropped_samples=0, xruns=0
+PASS video_look_MAC1984: 167 frames, 10.026s, 16.657 fps, queue drops=0, A/V duration delta=0.1ms, missing_samples=0, dropped_samples=0, xruns=0
+PASS video_look_AMBER_CRT: 167 frames, 10.029s, 16.652 fps, queue drops=0, A/V duration delta=0.2ms, missing_samples=0, dropped_samples=0, xruns=0
+PASS video_look_COMIC: 167 frames, 10.020s, 16.666 fps, queue drops=0, A/V duration delta=0.3ms, missing_samples=0, dropped_samples=0, xruns=0
+PASS video_look_CINEMA: 167 frames, 10.022s, 16.664 fps, queue drops=0, A/V duration delta=0.6ms, missing_samples=0, dropped_samples=0, xruns=0
+PASS video_look_PS1_RETRO: 167 frames, 10.030s, 16.649 fps, queue drops=0, A/V duration delta=0.5ms, missing_samples=0, dropped_samples=0, xruns=0
+PASS video_endurance_GBOY: 4992 frames, 300.029s, 16.638 fps, queue drops=0, A/V duration delta=0.5ms, missing_samples=0, dropped_samples=0, xruns=0
+48/48 PASS; 0 FAIL
+Report: /home/pi0/Pictures/CyberCam081-release-QA-20261201-191249-947818/summary.csv
+Display service restoration checked (previously active services only)
+Wrapper exit: 0 Report: /home/pi0/Pictures/CyberCam081-release-QA-20261201-191249-947818/summary.csv
