@@ -1,7 +1,7 @@
 #!/bin/bash
 set -euo pipefail
 cd "$(dirname "$0")"
-version=0.7.3
+version=0.8.1
 [[ $(dpkg --print-architecture) == arm64 && $(uname -m) == aarch64 ]] || { echo 'Build on the actual ARM64 Cardputer Zero, not an x86 host.' >&2; exit 1; }
 for tool in dpkg-deb dpkg-shlibdeps readelf strip; do command -v "$tool" >/dev/null || { echo "Missing $tool (install dpkg-dev and binutils)" >&2; exit 1; }; done
 ./build.sh
@@ -47,7 +47,8 @@ Installed-Size: $size
 Homepage: https://github.com/cybern0mads/CyberCam
 Description: CyberCam by Cybern0mads - native offline camera for Cardputer Zero
  Photos up to 8 MP, hardware H.264 video and timelapse, GIF animation,
- sixteen creative filters, and local gallery. High resolutions depend on
+ 26 creative filters, native ALSA/AAC microphone audio, and local gallery.
+ High resolutions depend on
  available camera memory. No background service or network required.
 CONTROL
 out="$PWD/dist/cybercam_${version}_arm64.deb"

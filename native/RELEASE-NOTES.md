@@ -1,3 +1,10 @@
-# CyberCam v0.7.3 — Native Edition
+# CyberCam 0.8.1 — recording reliability candidate
 
-CyberCam has been rewritten in C++ for Cardputer Zero. The new offline camera engine features hardware-accelerated H.264 video and timelapse, photo capture up to 8 MP (subject to camera memory), 16 optimized retro filters, looping GIFs, and local gallery playback. Direct Gallery access, visible navigation, and scrollable settings improve keyboard usability. The new camera memory recovery policy retains preferred resolutions and reports active fallback resolution. Boomerang, Stop Motion and Wi-Fi sharing are not included in this edition. Existing media is preserved; both legacy and native media directories are visible in Gallery. ARM64 package replaces the prior architecture-independent Python package under the same package name. Requires compatible libcamera 0.8 runtime and FFmpeg libraries.
+- Based on v0.8.0, which passed native compilation, 12/12 C++ suites and two five-minute GBOY recordings (10,002 frames, zero queue drops and audio gaps); two short recordings failed.
+- Requests 600 ms ALSA capture buffer independently of the 30 ms period. Explicit 120 ms legacy control and fallback; actual hardware parameters logged and validated.
+- Optional six-frame raw queue and per-thread nice -5 experiments; default queue four, normal inherited priority. No OS changes or privilege elevation.
+- Adds microphone capture gap/backlog and recorder CPU-vs-wall scheduling diagnostics.
+- Retains 26 looks (including GBOY), single-buffer 8 MP photography, Gallery, GIF, timelapse, audio endpoint and asynchronous MP4 writer.
+- Eight targeted recording tests, six-test short-only mode and strict 48-case full QA.
+
+Native build and device recording reliability require validation.

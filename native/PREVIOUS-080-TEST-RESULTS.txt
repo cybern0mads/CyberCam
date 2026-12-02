@@ -1,0 +1,38 @@
+CyberCam 0.8.0 — release candidate local validation
+
+Based on 0.7.9 source with both verified camera patches applied. Single-buffer 8 MP was validated on actual Cardputer Zero by user before this release: 8/8 photo-only QA including interactive pairs and Gallery restart. Storage comparison: 3/3 RAM recordings with no drops vs 1/3 SD recordings with no drops; 8 drops on SD, 0 in RAM. This supports but does not establish sole causality.
+
+Changes: independent bounded compressed packet writer (4 MiB accounted bytes / 512 outstanding packets), deep copy avoids pinning encoder buffers, separate telemetry, propagate saturation and sink failure, finish before trailer. Native AAC and H264 stream time bases cached after header before writer begins. Existing audio finalization and 120 ms ALSA capture preserved. GBOY and all other filters, audio DSP/PCM queue, raw recording queue and settings source compared byte-for-byte with v0.7.9. 26 selectable looks retained.
+
+Portable host tests: 11/11 passed. Queue tests include forced sink stall, capacity including in-flight item, FIFO order, drain, timeout, sink error, oversized item, empty shutdown and repeated bounded producer backpressure. Repeated writer suite 20 times successfully before final formatting-only adjustment. Python scripts compile; shell syntax checks passed. Simulated targeted QA dispatch 4/4 (routing only; not hardware test). Native AAC/H264 async regression updated, requires FFmpeg and ALSA dev headers, not present locally. Hardware creative test attempted locally but V4L2 hardware H264 encoder unavailable; not passed. Native camera/encoder build and all hardware acceptance tests pending. No claim of zero physical recording drops or actual sync. 4 MiB is an accounted queue limit, not total FFmpeg or process memory.
+
+Run ./build.sh on device (12 CTest suites expected), then python3 cybercam-080-release-qa.py --recording-only. Full 48-case QA after targeted gate. No OS changes. No production package built or submitted.
+
+Internal ctest changing into directory: /tmp/cc080host
+Test project /tmp/cc080host
+      Start  1: core_tests
+ 1/11 Test  #1: core_tests .......................   Passed    0.00 sec
+      Start  2: video_tests
+ 2/11 Test  #2: video_tests ......................   Passed    0.00 sec
+      Start  3: settings_tests
+ 3/11 Test  #3: settings_tests ...................   Passed    0.01 sec
+      Start  4: ui_filter_tests
+ 4/11 Test  #4: ui_filter_tests ..................   Passed    0.00 sec
+      Start  5: creative_tests
+ 5/11 Test  #5: creative_tests ...................   Passed    1.72 sec
+      Start  6: recovery_tests
+ 6/11 Test  #6: recovery_tests ...................   Passed    0.00 sec
+      Start  7: feature_tests
+ 7/11 Test  #7: feature_tests ....................   Passed    1.12 sec
+      Start  8: audio_dsp_tests
+ 8/11 Test  #8: audio_dsp_tests ..................   Passed    0.00 sec
+      Start  9: perf_equivalence_tests
+ 9/11 Test  #9: perf_equivalence_tests ...........   Passed    2.14 sec
+      Start 10: video_filter_tests
+10/11 Test #10: video_filter_tests ...............   Passed    4.15 sec
+      Start 11: async_writer_tests
+11/11 Test #11: async_writer_tests ...............   Passed    0.05 sec
+
+100% tests passed, 0 tests failed out of 11
+
+Total Test time (real) =   9.20 sec

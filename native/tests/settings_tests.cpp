@@ -1,10 +1,12 @@
 #include "settings.hpp"
+#include "settings_debounce.hpp"
 #include <iostream>
 #include <sstream>
 #include <filesystem>
 static unsigned checks=0;
 static void expect(bool b){++checks;if(!b)throw std::runtime_error("settings test failed at check "+std::to_string(checks));}
-int main(){using namespace cc;Settings s;expect(s.photo=="1640x1232");expect(s.video=="1280x960");expect(s.lapse=="1280x960");expect(s.playback==20);expect(s.interval==1000);
+int main(){using namespace cc;using namespace std::chrono;
+    SettingsDebounce d;auto t=SettingsDebounce::Time{};expect(!d.due(t));d.mark(t);expect(d.pending());expect(!d.due(t+milliseconds(999)));d.mark(t+milliseconds(900));expect(!d.due(t+seconds(1)));expect(d.due(t+milliseconds(1900)));d.saved();expect(!d.pending());d.mark(t);for(int i=1;i<=5;++i)d.mark(t+seconds(i));expect(d.due(t+seconds(5)));d.failed(t+seconds(5));expect(!d.due(t+seconds(6)));expect(d.due(t+seconds(7)));d.saved();expect(!d.due(t+seconds(20)));Settings s;expect(s.photo=="1640x1232");expect(s.video=="1280x960");expect(s.lapse=="1280x960");expect(s.playback==20);expect(s.interval==1000);
     s.cycle(Mode::Photo);expect(s.photo=="2304x1728");s.cycle(Mode::Photo);expect(s.photo=="3280x2464");s.cycle(Mode::Photo);expect(s.photo=="640x480");expect(s.video=="1280x960");s.cycle(Mode::Video);expect(s.video=="1440x1080");expect(s.lapse=="1280x960");
     s.cycle(Mode::Lapse);expect(s.lapse=="1440x1080");s.cycle(Mode::Lapse);expect(s.lapse=="1640x1232");s.cycle(Mode::Lapse);expect(s.lapse=="1920x1080");s.cycle(Mode::Lapse);expect(s.lapse=="640x480");
     for(auto n:photo_sizes)expect(find_preset(n)!=nullptr);
