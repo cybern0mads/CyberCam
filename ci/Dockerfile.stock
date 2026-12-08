@@ -2,11 +2,10 @@ FROM debian:trixie-slim
 ENV DEBIAN_FRONTEND=noninteractive
 RUN apt-get update && apt-get install -y --no-install-recommends ca-certificates curl gpg \
     && install -d -m 0755 /etc/apt/keyrings \
-    && curl -fsSL https://archive.raspberrypi.com/debian/raspberrypi.gpg.key -o /tmp/raspberrypi.gpg.key \
-    && gpg --batch --dearmor -o /etc/apt/keyrings/raspberrypi.gpg /tmp/raspberrypi.gpg.key \
+    && curl -fsSL https://raw.githubusercontent.com/raspberrypi/rpi-image-gen/1f5851b24a6ac25b91edfaed5f2b59e770d0ac9e/keydir/raspberrypi-archive-keyring.gpg -o /etc/apt/keyrings/raspberrypi.gpg \
+    && gpg --batch --show-keys --with-colons /etc/apt/keyrings/raspberrypi.gpg | grep -F 'CF8A1AF502A2AA2D763BAE7E82B129927FA3303E' \
     && chmod 0644 /etc/apt/keyrings/raspberrypi.gpg \
-    && rm /tmp/raspberrypi.gpg.key \
-    && echo 'deb [signed-by=/etc/apt/keyrings/raspberrypi.gpg] https://archive.raspberrypi.com/debian/ trixie main' > /etc/apt/sources.list.d/raspberrypi.list \
+    && echo 'deb [signed-by=/etc/apt/keyrings/raspberrypi.gpg,CF8A1AF502A2AA2D763BAE7E82B129927FA3303E] https://archive.raspberrypi.com/debian/ trixie main' > /etc/apt/sources.list.d/raspberrypi.list \
     && apt-get update \
     && apt-cache policy libcamera-dev libcamera0.8 \
     && apt-get install -y --no-install-recommends \
