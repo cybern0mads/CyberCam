@@ -1,0 +1,34 @@
+#include "creative.hpp"
+#include "ui.hpp"
+#include "audio.hpp"
+#include <thread>
+#include <iostream>
+using namespace cc;
+static void check(bool b,const char* m){if(!b)throw std::runtime_error(m);}
+static void wait_frame(Gallery &g){for(int i=0;i<500&&!g.valid;++i){g.tick();std::this_thread::sleep_for(std::chrono::milliseconds(10));}check(g.valid,"frame decode");}
+int main(){
+    check(interval_seconds(500)=="0.5S"&&interval_seconds(2000)=="2S"&&interval_seconds(60000)=="60S","seconds labels");
+    check(elapsed_clock(3723)=="01:02:03","elapsed clock");
+    for(auto wh:{std::pair{320u,170u},std::pair{240u,240u}}){Canvas c(wh.first,wh.second);auto bg=color(80,120,150);c.rect(0,0,c.w,c.h,bg);recording_overlay(c,Mode::Lapse,false,false,19,19,1920,1080,1000,20,17,"",false,0);check(c.pixels[size_t(c.h/2)*c.w+c.w/2]==bg,"recording center unobstructed");check(c.pixels[size_t(10)*c.w+10]!=bg,"overlay rendered");check(c.pixels[0]==bg,"overlay padding");}
+    std::istringstream saved("shutter=0\nsound_style=2\nsound_volume=75\nlapse_shutter=1\n");auto audio=parse_settings(saved);check(!audio.shutter&&audio.sound_style==2&&audio.sound_volume==75&&audio.lapse_shutter,"sound preferences");
+    for(unsigned style=0;style<3;++style)for(unsigned cue=0;cue<9;++cue){auto spec=cue_spec(static_cast<Cue>(cue),style);check(spec.ms>0&&spec.ms<300,"cue duration");check(wait_media(spawn_media({"ffmpeg","-nostdin","-v","error","-f","lavfi","-i",cue_source(static_cast<Cue>(cue),style),"-f","null","-"}))==0,"cue synthesis");}
+    check(cue_source(Cue::Photo,0)!=cue_source(Cue::VideoStart,0)&&cue_source(Cue::VideoStart,0)!=cue_source(Cue::VideoStop,0),"distinct capture sounds");
+    // Golden grayscale reference generated with the original v0.5.3 Pillow pipeline.
+    for(auto dims:{std::pair{34u,26u},std::pair{12u,10u}}){Owned image(34,26);size_t n=34*26;for(size_t i=0;i<n;++i)image.bytes[i]=uint8_t((i*37+i/7*13)%208+19);std::fill(image.bytes.begin()+n,image.bytes.end(),128);gboy_classic(image,dims.first,dims.second);
+        const std::string expected=dims.first==34?"00011100111000111001110010110011100111000110001110011100011100111001110001110011100111000110001110011100011100111001011001110011100011000111001110001110011100111000111001110011100011000111001110001110011100101100111001110001100011100111000111001110011100011100111001110001100011100111000111001110010110011100111000110001110011100011100111001110001110011100111000110001110011100011100111001011001110011100011000111001110001110011100111000111001110011100011000111001110001110011100101100111001110001100011100111000111001110011100011100111001110001100011100111000111001110010110011100111000110001110011100011100111001110001110011100111000110001110011100011100111001011001110011100011000111001110001110011100111000111001110011100011000111001110001110011100101100111001110001100011100111000111001110011100011100111001110001100011100111000111001110010110011100111000110001110011100011100111":"00011100000000111000000111110001110001110000000011100000011111000111000111000000001110000001111100011100011100111000111111000000001110000001110011100011111100000000111000000111110000000001110001110011100000011111000000000111000111001110000001111100000000011100011100111000000111001110001110001110001111111100011100111000111000111000111111110000001100011100011111100000000000000000110001110001111110000000000000000011000111000111111000000000001110001100000011100000011100111000111000110000001110000001110011100011100011000000111000000111001110000001110011100011100011100011111111000111001110001110001110001111111100000011111000111000000000000001110000001111100011100000000000000111000000111110001110000000000000011111100011000111000111000000111110001110001100011100011100000011111000000111001110000001111110001111100000011100111000000111111000111110000001110011100000011111100011111000";
+        for(size_t i=0;i<n;++i)check(image.bytes[i]==(expected[i]=='1'?255:0),"legacy Pillow GBOY golden pixels");}
+    for(unsigned style=0;style<3;++style)for(unsigned kind=0;kind<9;++kind){auto wav=cue_wav(static_cast<Cue>(kind),style,70);check(wav.size()==44+96*cue_spec(static_cast<Cue>(kind),style).ms,"WAV length");check(std::string(wav.begin(),wav.begin()+4)=="RIFF","WAV RIFF header");check(std::any_of(wav.begin()+44,wav.end(),[](auto b){return b!=0;}),"non-silent samples");}
+    check(onboard_sink("1 alsa_output.platform-hdmi.stereo-fallback x\n2 alsa_output.platform-sound.stereo-fallback y\n")=="alsa_output.platform-sound.stereo-fallback","onboard sink selection");check(onboard_sink("1 alsa_output.platform-hdmi.stereo-fallback x\n").empty(),"no HDMI preference");
+    check(cue_routes("",true).front()=="pulse"&&cue_routes("",false).front()=="alsa"&&cue_routes("null",true).empty(),"audio routes");
+    char tmp[]="/tmp/ccn-lapse-gallery-XXXXXX";if(!mkdtemp(tmp))return 1;fs::path root(tmp);
+    try{
+        auto video=root/"CCN_LAPSE_test.mp4";
+        check(wait_media(spawn_media({"ffmpeg","-nostdin","-v","error","-f","lavfi","-i","testsrc2=size=160x120:rate=10","-t","12","-c:v","libx264","-threads","1",video.string()}))==0,"video fixture");
+        Owned fixture(64,48);std::vector<fs::path> media{video};for(int i=0;i<10;++i){auto p=root/(std::to_string(i)+".jpg");write_jpeg(fixture,p.string(),false,90);media.push_back(p);}
+        for(auto wh:{std::pair{240u,240u},std::pair{320u,170u}}){unsigned w=wh.first,h=wh.second-40;Canvas c(w,wh.second);unsigned count=w>wh.second?6:9;ThumbGrid grid((w-17)/3,(h-24-(count==6?5:10))/(count/3),count);grid.begin(media,0);for(int i=0;i<2000&&!grid.ready[count-1];++i){grid.tick();std::this_thread::sleep_for(std::chrono::milliseconds(5));}check(grid.ready[0]&&grid.ready[count-1],"page thumbnails decoded");grid.draw(c,count-1);grid.begin(media,count);check(grid.start==count,"second page");
+            Gallery g(w,h,media);check(g.back_to_grid()&&g.grid_open(),"default browser entry");g.action(GalleryKey::Down);check(g.index==3,"down one row");g.action(GalleryKey::Down);check(g.index==6,"down across page");g.action(GalleryKey::Up);check(g.index==3,"up one row");g.action(GalleryKey::Up);check(g.index==0,"up to first row");g.action(GalleryKey::Up);check(g.index==0,"top boundary");g.action(GalleryKey::Play);check(!g.grid_open(),"open selected");wait_frame(g);check(g.duration()>11.9,"duration read");g.action(GalleryKey::Next);wait_frame(g);check(g.position()>=4.9&&g.position()<=5.1,"seek forward");g.action(GalleryKey::Previous);wait_frame(g);check(g.position()<0.1,"seek back");g.action(GalleryKey::Play);wait_frame(g);g.action(GalleryKey::Play);check(!g.playing,"pause");g.draw(c);g.action(GalleryKey::Play);check(g.playing,"resume");check(g.back_to_grid()&&g.grid_open(),"back to grid");g.draw(c);
+        }
+        fs::remove_all(root);
+    }catch(...){fs::remove_all(root);throw;}
+    std::cout<<"Timelapse labels, responsive thumbnails, sounds, pagination, seek and pause/resume passed\n";
+}

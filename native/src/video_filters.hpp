@@ -5,7 +5,7 @@
 #endif
 namespace cc {
 // Only normal video uses this path. Photos, GIF, preview and timelapse retain v0.7.6.
-inline void video_dither(Owned &im,unsigned id){auto r=fit(im.w,im.h,{0,0,std::min(im.w,320u),std::min(im.h,240u)});dither_mono(im,std::max(2u,r.w&~1u),std::max(2u,r.h&~1u),id==2?135:110);}
+inline void video_dither(Owned &im,unsigned id){auto r=fit(im.w,im.h,{0,0,std::min(im.w,320u),std::min(im.h,240u)});if(id==2)gboy_classic(im,std::max(2u,r.w&~1u),std::max(2u,r.h&~1u));else dither_mono(im,std::max(2u,r.w&~1u),std::max(2u,r.h&~1u),110);}
 inline uint8_t video_div255(unsigned v){return uint8_t((v+1+((v+1)>>8))>>8);}
 #if defined(__aarch64__) && defined(__ARM_NEON)
 inline uint8x8_t video_div255_neon(uint16x8_t v){v=vaddq_u16(v,vdupq_n_u16(1));return vshrn_n_u16(vaddq_u16(v,vshrq_n_u16(v,8)),8);}

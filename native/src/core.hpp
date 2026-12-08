@@ -40,13 +40,26 @@ struct Canvas {
         rw=std::min(rw,w-x);rh=std::min(rh,h-y);
         for(unsigned i=y;i<y+rh;++i)std::fill_n(pixels.begin()+size_t(i)*w+x,rw,c);
     }
-    void text(unsigned x,unsigned y,std::string_view s,uint16_t c){
-        static const std::map<int,std::string_view> font={
+    void rounded(unsigned x,unsigned y,unsigned rw,unsigned rh,unsigned radius,uint16_t col,unsigned alpha=255){
+        if(x>=w||y>=h)return;
+        rw=std::min(rw,w-x);rh=std::min(rh,h-y);radius=std::min({radius,rw/2,rh/2});alpha=std::min(255u,alpha);
+        for(unsigned j=0;j<rh;++j){unsigned inset=0;unsigned dy=j<radius?radius-1-j:j>=rh-radius?j-(rh-radius):0;
+            if(dy)while(inset<radius&&(radius-1-inset)*(radius-1-inset)+dy*dy>radius*radius)++inset;
+            if(alpha==255){rect(x+inset,y+j,rw-2*inset,1,col);continue;}
+            for(unsigned k=inset;k<rw-inset;++k){auto &p=pixels[size_t(y+j)*w+x+k];unsigned inv=255-alpha;
+                p=uint16_t((((((p>>11)&31)*inv+((col>>11)&31)*alpha)/255)<<11)|((((p>>5)&63)*inv+((col>>5)&63)*alpha)/255)<<5|(((p&31)*inv+(col&31)*alpha)/255));}
+        }
+    }
+    static const std::map<int,std::string_view>& glyphs(){static const std::map<int,std::string_view> font={
 #include "font.inc"
-        };
+        };return font;
+    }
+    static unsigned text_width(std::string_view s){const auto &font=glyphs();unsigned total=0;for(unsigned char ch:s){auto it=font.find(ch);if(it==font.end())it=font.find('?');unsigned x=0,m=0;for(char b:it->second){if(b=='/'){m=std::max(m,x);x=0;}else ++x;}total+=std::max(x,m)+1;}return total;}
+    void right_text(unsigned right,unsigned y,std::string_view s,uint16_t col){auto n=text_width(s);if(right>=n)text(right-n,y,s,col);}
+    void text(unsigned x,unsigned y,std::string_view s,uint16_t c,unsigned scale=1){const auto &font=glyphs();
         for(unsigned char ch:s){auto it=font.find(ch);if(it==font.end())it=font.find('?');unsigned xx=0,yy=0,maxw=0;
-            for(char b:it->second){if(b=='/'){maxw=std::max(maxw,xx);xx=0;++yy;}else{if(b=='1')rect(x+xx,y+yy,1,1,c);++xx;}}
-            x+=std::max(maxw,xx)+1;
+            for(char b:it->second){if(b=='/'){maxw=std::max(maxw,xx);xx=0;++yy;}else{if(b=='1')rect(x+xx*scale,y+yy*scale,scale,scale,c);++xx;}}
+            x+=(std::max(maxw,xx)+1)*scale;
         }
     }
     void view(const Yuv &f,Rect dst,bool rotate){

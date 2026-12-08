@@ -1,6 +1,10 @@
-# CyberCam 0.8.1 Native — Release Candidate
+# CyberCam 0.8.2 Aurora — Release Candidate
 
-Experimental development source for M5Stack Cardputer Zero, based on the hardware-tested 0.7.8 release candidate. Do not publish this build until the physical ARM64 and APPLaunch acceptance tests pass. No Python runtime or network required. The existing v0.7.3 package, GitHub branch, and AppStore listing are unchanged.
+Based on the hardware-accepted Ghost7 source. The existing Ghost7 ARM64 build was tested on Gh0st OS with libcamera 0.7.2. The separate stock OS candidate requires compilation and physical validation. No Python runtime or network required for core camera operation. See ../STOCK-BUILD.md for release gates. The following older development notes are retained for reference.
+
+## Aurora controls (Ghost7 baseline)
+
+Physical F/Z/X/C or Fn arrow keys move within menus and the gallery; Enter opens/selects and Backspace returns. Gallery: Tab category, K twice delete, M zoom, V fullscreen, I info, P paired image. Video player: left/right seek, Enter play/pause. Camera sounds can be set to Classic at 100% for initial hardware validation. Older shortcuts and release statements in the historical sections below may no longer apply.
 
 ## Build and test without replacing the installed application
 

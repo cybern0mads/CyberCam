@@ -1,0 +1,22 @@
+name: CyberCam stock OS candidate
+on:
+  workflow_dispatch:
+  push:
+    branches:
+      - v0.8.2-aurora-stock
+permissions:
+  contents: read
+jobs:
+  stock-lc08:
+    runs-on: ubuntu-24.04-arm
+    timeout-minutes: 45
+    steps:
+      - uses: actions/checkout@v4
+      - name: Build and test ARM64 package in Debian Trixie
+        run: bash ci/build-stock.sh
+      - name: Upload candidate, checksums and test logs
+        uses: actions/upload-artifact@v4
+        with:
+          name: cybercam-stock-lc08-candidate
+          path: stock-artifacts/
+          if-no-files-found: error

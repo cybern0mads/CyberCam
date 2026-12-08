@@ -1,6 +1,23 @@
 #!/bin/sh
 set -eu
-# APPLaunch owns process and display handoff. Never stop the parent launcher.
-# Keep the old desktop entry's optional 'ui' argument compatible.
+
+# The operating system owns display and process handoff.
+# Compatible with M5Stack APPLaunch and Gh0st OS.
+
 if [ "${1:-}" = ui ]; then shift; fi
-exec /usr/lib/cybercam/bin/cybercam-native "$@"
+
+fb="${LV_LINUX_FBDEV_DEVICE:-${APPLAUNCH_LINUX_FBDEV_DEVICE:-/dev/fb0}}"
+keyboard="${LV_LINUX_KEYBOARD_DEVICE:-${APPLAUNCH_LINUX_KEYBOARD_DEVICE:-}}"
+
+logdir="${XDG_STATE_HOME:-$HOME/.local/state}/cybercam"
+if mkdir -p "$logdir"; then
+    if [ -f "$logdir/session.log" ]; then mv -f "$logdir/session.log" "$logdir/session.previous.log"; fi
+    exec >>"$logdir/session.log" 2>&1
+fi
+if [ -n "$keyboard" ]; then
+    exec /usr/lib/cybercam/bin/cybercam-native \
+        --fb "$fb" --keyboard "$keyboard" "$@"
+else
+    exec /usr/lib/cybercam/bin/cybercam-native \
+        --fb "$fb" "$@"
+fi

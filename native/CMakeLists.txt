@@ -1,5 +1,5 @@
 cmake_minimum_required(VERSION 3.16)
-project(CyberCamNative VERSION 0.8.1 LANGUAGES CXX)
+project(CyberCamNative VERSION 0.8.2 LANGUAGES CXX)
 set(CMAKE_CXX_STANDARD 20)
 set(CMAKE_CXX_STANDARD_REQUIRED ON)
 set(CMAKE_CXX_EXTENSIONS OFF)
@@ -12,10 +12,45 @@ target_link_libraries(cc_core PUBLIC JPEG::JPEG)
 target_compile_options(cc_core PRIVATE -Wall -Wextra -Wpedantic)
 if(NOT CC_HOST_TESTS_ONLY)
   find_package(PkgConfig REQUIRED)
-  pkg_check_modules(CAMERA REQUIRED IMPORTED_TARGET libcamera>=0.8)
+  pkg_check_modules(CAMERA REQUIRED IMPORTED_TARGET libcamera>=0.7.2)
   pkg_check_modules(AV REQUIRED IMPORTED_TARGET libavcodec libavformat libavutil)
   pkg_check_modules(ALSA REQUIRED IMPORTED_TARGET alsa)
   add_executable(cybercam-native src/main.cpp src/recorder.cpp)
+  # Raspberry Pi downstream releases can change API within one version.
+  include(CheckCXXSourceCompiles)
+  include(CMakePushCheckState)
+  cmake_push_check_state(RESET)
+  set(CMAKE_REQUIRED_LIBRARIES PkgConfig::CAMERA)
+  unset(CC_CAMERA_STD_SPAN CACHE)
+  unset(CC_CAMERA_NEW_AWB CACHE)
+  check_cxx_source_compiles([=[
+    #include <libcamera/libcamera.h>
+    #include <libcamera/control_ids.h>
+    #include <array>
+    #include <span>
+    void check(libcamera::ControlList &c) {
+      std::array<int64_t,2> v{10000,10000};
+      c.set(libcamera::controls::FrameDurationLimits, std::span<const int64_t,2>(v));
+    }
+    int main() { return 0; }
+  ]=] CC_CAMERA_STD_SPAN)
+  check_cxx_source_compiles([=[
+    #include <libcamera/control_ids.h>
+    int main() {
+      const int modes[] = {libcamera::controls::AwbModeAuto, libcamera::controls::AwbModeDaylight,
+        libcamera::controls::AwbModeCloudy, libcamera::controls::AwbModeTungsten};
+      return modes[0];
+    }
+  ]=] CC_CAMERA_NEW_AWB)
+  cmake_pop_check_state()
+  if(NOT CC_CAMERA_STD_SPAN)
+    target_compile_definitions(cybercam-native PRIVATE CC_LIBCAMERA_LEGACY_SPAN=1)
+  endif()
+  if(NOT CC_CAMERA_NEW_AWB)
+    target_compile_definitions(cybercam-native PRIVATE CC_LIBCAMERA_LEGACY_AWB=1)
+  endif()
+  message(STATUS "libcamera ${CAMERA_VERSION}: std::span=${CC_CAMERA_STD_SPAN}, new AWB=${CC_CAMERA_NEW_AWB}")
+
   target_link_libraries(cybercam-native PRIVATE cc_core PkgConfig::CAMERA PkgConfig::AV PkgConfig::ALSA Threads::Threads)
   target_compile_options(cybercam-native PRIVATE -Wall -Wextra -Wpedantic)
 endif()
@@ -75,3 +110,7 @@ target_link_libraries(async_writer_tests PRIVATE Threads::Threads)
 target_include_directories(async_writer_tests PRIVATE src)
 target_compile_options(async_writer_tests PRIVATE -Wall -Wextra -Wpedantic)
 add_test(NAME async_writer_tests COMMAND async_writer_tests)
+add_executable(lapse_gallery_tests tests/lapse_gallery_tests.cpp)
+target_link_libraries(lapse_gallery_tests PRIVATE cc_core Threads::Threads)
+target_compile_options(lapse_gallery_tests PRIVATE -Wall -Wextra -Wpedantic)
+add_test(NAME lapse_gallery_tests COMMAND lapse_gallery_tests)

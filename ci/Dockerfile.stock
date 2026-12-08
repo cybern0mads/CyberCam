@@ -1,0 +1,18 @@
+FROM debian:trixie-slim
+ENV DEBIAN_FRONTEND=noninteractive
+RUN apt-get update && apt-get install -y --no-install-recommends ca-certificates curl gpg \
+    && install -d -m 0755 /etc/apt/keyrings \
+    && curl -fsSL https://archive.raspberrypi.com/debian/raspberrypi.gpg.key -o /tmp/raspberrypi.gpg.key \
+    && gpg --batch --dearmor -o /etc/apt/keyrings/raspberrypi.gpg /tmp/raspberrypi.gpg.key \
+    && chmod 0644 /etc/apt/keyrings/raspberrypi.gpg \
+    && rm /tmp/raspberrypi.gpg.key \
+    && echo 'deb [signed-by=/etc/apt/keyrings/raspberrypi.gpg] https://archive.raspberrypi.com/debian/ trixie main' > /etc/apt/sources.list.d/raspberrypi.list \
+    && apt-get update \
+    && apt-cache policy libcamera-dev libcamera0.8 \
+    && apt-get install -y --no-install-recommends \
+       build-essential cmake pkg-config dpkg-dev binutils \
+       libcamera-dev libjpeg-dev libasound2-dev libavcodec-dev libavformat-dev libavutil-dev ffmpeg \
+    && test "$(dpkg --print-architecture)" = arm64 \
+    && pkg-config --modversion libcamera | grep -E '^0\.8\.' \
+    && rm -rf /var/lib/apt/lists/*
+WORKDIR /work/native

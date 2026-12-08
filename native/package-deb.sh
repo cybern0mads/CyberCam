@@ -1,8 +1,14 @@
 #!/bin/bash
 set -euo pipefail
 cd "$(dirname "$0")"
-version=0.8.1
-[[ $(dpkg --print-architecture) == arm64 && $(uname -m) == aarch64 ]] || { echo 'Build on the actual ARM64 Cardputer Zero, not an x86 host.' >&2; exit 1; }
+# Keep release candidates below final 0.8.2.
+version="${CC_PACKAGE_VERSION:-0.8.2~ghost7}"
+dpkg --validate-version "$version"
+if [[ -n ${CC_EXPECT_CAMERA_PREFIX:-} ]]; then
+  camera_version=$(pkg-config --modversion libcamera)
+  [[ "$camera_version" == "$CC_EXPECT_CAMERA_PREFIX"* ]] || { echo "Unexpected libcamera $camera_version" >&2; exit 1; }
+fi
+[[ $(dpkg --print-architecture) == arm64 && $(uname -m) == aarch64 ]] || { echo 'Build in an ARM64 Linux environment, not an x86 host.' >&2; exit 1; }
 for tool in dpkg-deb dpkg-shlibdeps readelf strip; do command -v "$tool" >/dev/null || { echo "Missing $tool (install dpkg-dev and binutils)" >&2; exit 1; }; done
 ./build.sh
 binary="$PWD/build/cybercam-native"
@@ -43,6 +49,7 @@ Priority: optional
 Architecture: arm64
 Maintainer: Cybern0mads <358342606+cybern0mads@users.noreply.github.com>
 Depends: $deps, ffmpeg
+Recommends: pulseaudio-utils | alsa-utils
 Installed-Size: $size
 Homepage: https://github.com/cybern0mads/CyberCam
 Description: CyberCam by Cybern0mads - native offline camera for Cardputer Zero

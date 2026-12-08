@@ -32,6 +32,23 @@ inline void dither_mono(Owned &im,unsigned maxw,unsigned maxh,int contrast){
     unsigned previous=sh;for(unsigned y=0;y<h;++y){unsigned row_index=y*sh/h;auto *dest=Y+size_t(y)*w;if(row_index==previous){std::memcpy(dest,dest-w,w);}else{auto *src=small.data()+size_t(row_index)*sw;for(unsigned x=0;x<w;++x)dest[x]=src[expand[x]];}previous=row_index;}
     std::fill_n(Y+n,n/2,128);
 }
+// Legacy v0.5.2/v0.5.3 GBOY: BOX reduction, autocontrast, 1.35x
+// mean-centered contrast, Pillow-style 1-bit Floyd-Steinberg and nearest upscale.
+// Work on native luma rather than allocating an entire RGB still image.
+inline void gboy_classic(Owned &im,unsigned maxw=820,unsigned maxh=616){
+    unsigned w=im.w,h=im.h,sw=std::min(w,maxw),sh=std::min(h,maxh);size_t n=size_t(w)*h;auto *Y=im.bytes.data();
+    std::vector<unsigned> xs(sw+1),ys(sh+1);for(unsigned x=0;x<=sw;++x)xs[x]=(x*w+sw/2)/sw;for(unsigned y=0;y<=sh;++y)ys[y]=(y*h+sh/2)/sh;
+    std::vector<uint8_t> small(size_t(sw)*sh);unsigned lo=255,hi=0;
+    std::vector<unsigned> sums(sw);
+    for(unsigned y=0;y<sh;++y){std::fill(sums.begin(),sums.end(),0);for(unsigned j=ys[y];j<ys[y+1];++j){auto *r=Y+size_t(j)*w;for(unsigned x=0;x<sw;++x){unsigned count=xs[x+1]-xs[x],sum=0;for(unsigned k=xs[x];k<xs[x+1];++k)sum+=r[k];sums[x]+=(sum+count/2)/count;}}unsigned rows=ys[y+1]-ys[y];for(unsigned x=0;x<sw;++x){unsigned v=(sums[x]+rows/2)/rows;small[size_t(y)*sw+x]=uint8_t(v);lo=std::min(lo,v);hi=std::max(hi,v);}}
+    uint64_t total=0;std::array<uint8_t,256> lut{};for(unsigned i=0;i<256;++i)lut[i]=hi>lo?sat(int(i*(255.0/(hi-lo))-lo*(255.0/(hi-lo)))):uint8_t(i);
+    for(auto &v:small){v=lut[v];total+=v;}int mean=int((total+small.size()/2)/small.size());
+    for(unsigned i=0;i<256;++i)lut[i]=sat(int(mean+(int(i)-mean)*1.35));
+    std::vector<int> row(sw+2),next(sw+2);for(unsigned y=0;y<sh;++y){for(unsigned x=0;x<sw;++x){auto &v=small[size_t(y)*sw+x];int a=std::clamp(int(lut[v])+row[x+1]/16,0,255),q=a>128?255:0,e=a-q;v=uint8_t(q);row[x+2]+=7*e;next[x]+=3*e;next[x+1]+=5*e;next[x+2]+=e;}row.swap(next);std::fill(next.begin(),next.end(),0);}
+    std::vector<unsigned> expand(w);double dx=double(sw)/w,dy=double(sh)/h,fx=dx*0.5,fy=dy*0.5;for(unsigned x=0;x<w;++x,fx+=dx)expand[x]=std::min(sw-1,unsigned(fx));
+    unsigned previous=sh;for(unsigned y=0;y<h;++y,fy+=dy){unsigned sy=std::min(sh-1,unsigned(fy));auto *dst=Y+size_t(y)*w;if(sy==previous)std::memcpy(dst,dst-w,w);else for(unsigned x=0;x<w;++x)dst[x]=small[size_t(sy)*sw+expand[x]];previous=sy;}
+    std::fill_n(Y+n,n/2,128);
+}
 // Compile-time dispatch removes the per-pixel runtime filter selection.
 template<unsigned id> inline void generic_new_look(Owned &im){
     unsigned w=im.w,h=im.h;size_t n=size_t(w)*h;auto *Y=im.bytes.data(),*U=Y+n,*V=U+n/4;
@@ -78,7 +95,7 @@ inline void new_look(Owned &im,unsigned id){
 inline void apply_filter(Owned &im,unsigned id){
     if(!id||id>=filter_names.size())return;
     if(id>=16){new_look(im,id);return;}
-    if(id==2){dither_mono(im,820,616,135);return;}
+    if(id==2){gboy_classic(im);return;}
     unsigned w=im.w,h=im.h;size_t n=size_t(w)*h;auto *Y=im.bytes.data(),*U=Y+n,*V=U+n/4;
     if(id==1||id==4||id==6){if(id!=1){std::array<uint8_t,256> lut{};for(unsigned i=0;i<256;++i)lut[i]=id==4?uint8_t((i/64)*85):sat((int(i)-128)*2+128);for(size_t i=0;i<n;++i)Y[i]=lut[Y[i]];}std::fill_n(U,n/2,128);return;}
     unsigned block=id==5?8:id==12?6:id==14?10:2;
